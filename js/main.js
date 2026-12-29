@@ -41,7 +41,7 @@ document.querySelector('.formulario').addEventListener('submit', function(e) {
 
             if (error) {
                 error.textContent = '';
-                error.hidden = true;
+                error.hidden = false;
             }
         }
     });
