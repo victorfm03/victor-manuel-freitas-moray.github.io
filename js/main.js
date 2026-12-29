@@ -11,9 +11,50 @@ document.querySelectorAll('.btn-sub').forEach(function(b){
     if(on){t=setInterval(sig,ms);p.textContent='Pausar opiniones';}else{clearInterval(t);p.textContent='Reanudar opiniones';}
     p.setAttribute('aria-pressed',String(!on));});}})();
 (function(){var r=document.getElementById('presupuesto'),o=document.getElementById('out-pres');if(r)r.addEventListener('input',function(){o.textContent=r.value+' €';});})();
-document.querySelector('.formulario').addEventListener('submit',function(e){e.preventDefault();var ok=true;
-  this.querySelectorAll('[required]').forEach(function(c){var v=c.type==='checkbox'?c.checked:c.value.trim();c.classList.toggle('invalido',!v);if(!v)ok=false;});
-  if(ok){this.querySelector('.estado').textContent='Solicitud enviada. Te llamaremos pronto.';this.reset();}else{this.querySelector('.estado').textContent='Por favor, completa todos los campos.';}
+document.querySelector('.formulario').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var formulario = this;
+    var ok = true;
+    var primerError = null;
+
+    formulario.querySelectorAll('[required]').forEach(function(c) {
+        var valor = c.type === 'checkbox' ? c.checked : c.value.trim();
+        var error = document.getElementById('err-' + c.id);
+
+        if (!valor) {
+            ok = false;
+            c.classList.add('invalido');
+            c.setAttribute('aria-invalid', 'true');
+
+            if (error) {
+                error.textContent = 'Este campo es obligatorio. Por favor, complétalo.';
+                error.hidden = false;
+            }
+
+            if (!primerError) {
+                primerError = c;
+            }
+        } else {
+            c.classList.remove('invalido');
+            c.removeAttribute('aria-invalid');
+
+            if (error) {
+                error.textContent = '';
+                error.hidden = true;
+            }
+        }
+    });
+
+    if (!ok) {
+        primerError.focus();
+        return;
+    }
+
+    formulario.querySelector('.estado').textContent =
+        'Solicitud enviada. Te llamaremos pronto.';
+
+    formulario.reset();
 });
 setInterval(function(){var f=document.querySelector('.formulario');if(f)f.reset();},90000);
 (function(){var b=document.querySelector('.abrir-nl'),d=document.querySelector('dialog.modal');if(b&&d)b.addEventListener('click',function(){d.showModal();});})();
