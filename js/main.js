@@ -28,7 +28,7 @@ document.querySelector('.formulario').addEventListener('submit', function(e) {
             c.setAttribute('aria-invalid', 'true');
 
             if (error) {
-                error.textContent = 'Este campo es obligatorio. Por favor, complétalo.';
+                error.textContent = 'Campo obligatorio.';
                 error.hidden = false;
             }
 
