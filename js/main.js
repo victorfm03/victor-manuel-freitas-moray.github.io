@@ -13,6 +13,7 @@ document.querySelectorAll('.btn-sub').forEach(function(b){
 (function(){var r=document.getElementById('presupuesto'),o=document.getElementById('out-pres');if(r)r.addEventListener('input',function(){o.textContent=r.value+' €';});})();
 document.querySelector('.formulario').addEventListener('submit',function(e){e.preventDefault();var ok=true;
   this.querySelectorAll('[required]').forEach(function(c){var v=c.type==='checkbox'?c.checked:c.value.trim();c.classList.toggle('invalido',!v);if(!v)ok=false;});
-  if(ok){this.querySelector('.estado').textContent='Solicitud enviada. Te llamaremos pronto.';this.reset();}});
+  if(ok){this.querySelector('.estado').textContent='Solicitud enviada. Te llamaremos pronto.';this.reset();}else{this.querySelector('.estado').textContent='Por favor, completa todos los campos.';}
+});
 setInterval(function(){var f=document.querySelector('.formulario');if(f)f.reset();},90000);
 (function(){var b=document.querySelector('.abrir-nl'),d=document.querySelector('dialog.modal');if(b&&d)b.addEventListener('click',function(){d.showModal();});})();
