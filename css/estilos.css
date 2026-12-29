@@ -37,7 +37,11 @@ main section{padding:2.5rem 1.5rem;max-width:68rem;margin:0 auto}
 .opiniones{text-align:center}
 .opinion{font-size:1.25rem;margin:1rem auto;max-width:36rem}
 .btn-pausa{background:#fff;border:2px solid var(--prim);color:var(--prim);border-radius:.4rem;padding:.4rem .8rem;font:inherit;cursor:pointer}
-.tabla-precios{width:100%;border-collapse:collapse}
+.tabla-precios {
+    width: 100%;
+    min-width: 350px;
+    border-collapse: collapse;
+}
 .tabla-precios caption{text-align:left;font-style:italic;margin-bottom:.5rem}
 .tabla-precios th,.tabla-precios td{border-bottom:1px solid #bbb;padding:.6rem;text-align:left;vertical-align:middle}
 .tabla-precios img{border-radius:.3rem;display:block}
@@ -84,5 +88,10 @@ dialog.modal::backdrop{background:rgba(0,0,0,.55)}
 :focus-visible{outline:3px solid #ffbf47;outline-offset:2px;box-shadow:0 0 0 6px #1a1a1a}
 .nota-legal{color:#747474}
 input,textarea{border-color:#d6d6d6}
-.tabla-scroll{overflow-x:auto}
+.tabla-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
 @media (max-width:40rem){.hero h1,.titular{font-size:1.7rem}.cabecera{gap:.8rem}.tabla-precios img{width:64px;height:auto}.pista{width:10rem}main section{padding:2rem 1rem}}
