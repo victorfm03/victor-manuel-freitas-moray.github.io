@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://victorfm03.github.io/victor-manuel-freitas-moray.github.io/sitemap.xml
